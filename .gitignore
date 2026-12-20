@@ -1,0 +1,27 @@
+# Закрытые данные курса и локальные архивы
+data/
+train.csv
+test.csv
+sample_submission.csv
+evaluate_sku.py
+*.zip
+*.7z
+*.tar*
+*.rar
+*.npz
+*.npy
+*.pkl
+*.parquet
+*.xlsx
+# Окружение и временные файлы
+.venv
+venv
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
