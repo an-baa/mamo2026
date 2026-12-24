@@ -14,34 +14,92 @@
 
 ## Подготовка
 
-Установите Python 3.12 и распакуйте архив. Скопируйте `train.csv` и `test.csv` из соревнования в папку `data/`. При наличии можно также положить туда `sample_submission.csv` для дополнительной проверки формата. Файл `.gitkeep` сохраняет пустую папку в GitHub.
+1. Скачайте ZIP-архив репозитория и распакуйте его в любую папку/клонируйте репозиторий.
+2. Убедитесь, что в папке проекта находятся `forecast.ipynb` и `requirements.txt`, а исходные CSV test и train находятся в `data/`.
+3. Установите Python 3.12.
 
-Откройте терминал в папке проекта и выполните команды для своей системы. Для установки библиотек нужен интернет.
+## Запуск на Windows (PowerShell)
 
-### Windows (PowerShell)
+Откройте PowerShell. 
 
-Откройте папку проекта в Проводнике, введите `powershell` в адресной строке и нажмите Enter. Затем выполните команды по одной.
+### 1. Перейдите в папку проекта
+
+В проводнике откройте распакованную папку проекта, скопируйте путь к ней и напишите в терминале cd "путь". Например:
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt jupyterlab
-.\.venv\Scripts\python.exe -m jupyter lab
+cd "C:\Users\Username\Downloads\mamo2026-main"
 ```
 
-Если команда `py` недоступна, проверьте `python --version`. При наличии Python 3.12 первую команду можно заменить на `python -m venv .venv`.
 
-### Linux
+Проверьте, что открыта правильная папка:
+
+```powershell
+dir
+```
+
+В списке должны быть `forecast.ipynb`, `requirements.txt` и папка `data`.
+
+### 2. Проверьте Python
+
+```powershell
+python --version
+```
+
+Ожидаемая версия — Python 3.12.x. Если команда не найдена, установите Python 3.12 и заново откройте PowerShell.
+
+### 3. Создайте виртуальное окружение
+
+```powershell
+python -m venv .venv
+```
+
+### 4. Установите библиотеки
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt jupyterlab
+```
+
+### 5. Запустите JupyterLab
+
+```powershell
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+JupyterLab откроется в браузере. Оставьте окно PowerShell открытым, пока работает JupyterLab.
+
+При повторном запуске достаточно перейти в папку проекта командой `cd` (см. шаг 1) и выполнить команду из шага 5. Создавать окружение и устанавливать библиотеки повторно не нужно.
+
+## Запуск на Linux / macOS (терминал)
+
+Укажите свой путь к распакованной папке проекта. Например:
+
+```bash
+cd "$HOME/Downloads/mamo2026-main"
+```
+
+Проверьте версию Python:
+
+```bash
+python3.12 --version
+```
+
+Если команда `python3.12` не найдена, проверьте `python3 --version`. Если это Python 3.12.x, используйте `python3` вместо `python3.12` в следующей команде.
+
+Создайте окружение, установите библиотеки и запустите JupyterLab:
 
 ```bash
 python3.12 -m venv .venv
 ./.venv/bin/python -m pip install -r requirements.txt jupyterlab
-./.venv/bin/python -m jupyter lab
+./.venv/bin/python -m jupyterlab
 ```
 
-## Запуск
+При повторном запуске достаточно перейти в папку проекта и выполнить `./.venv/bin/python -m jupyterlab`.
 
-В открывшемся JupyterLab откройте `forecast.ipynb` и выполните все ячейки по порядку через **Run → Run All Cells**. Оставьте `RUN_VALIDATION = True`, чтобы выполнить сравнение методов и построить графики. Расчёт работает на CPU.
+## Получение итогового прогноза
 
-После запуска в папке проекта появится `submission.csv`. Файл с таким именем, уже лежащий в архиве, будет перезаписан. Блокнот также создаст таблицы `validation.csv`, `monthly.csv` и обновит графики в `figures/`. 
-
-Чтобы закрыть JupyterLab, вернитесь в терминал и нажмите Ctrl+C. Исходные файлы соревнования не нужно публиковать в GitHub, они исключены через `.gitignore`.
+1. В JupyterLab откройте `forecast.ipynb`.
+2. Если потребуется выбрать ядро, выберите Python 3 (ядро запущенного окружения).
+3. В меню **Run** выберите **Run All Cells**. Для чистого повторного запуска можно выбрать **Kernel → Restart Kernel and Run All Cells**.
+4. Дождитесь выполнения всех ячеек (вместо `[*]` появятся номера выполненных ячеек, а ядро перестанет быть занято).
+5. В папке проекта появится `submission.csv` с прогнозами для трёх месяцев.
+Оставьте `RUN_VALIDATION = True`, чтобы выполнить сравнение методов и построить графики. 
